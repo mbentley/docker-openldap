@@ -6,8 +6,8 @@ based off of [mbentley/alpine:latest](https://github.com/mbentley/docker-base-al
 ## Images
 
 * `latest` - latest openldap from the alpine repos
-* `latest-legacy` - my fork of [osixia/docker-openldap](https://github.com/mbentley/osixia-docker-openldap/)
-  * For instructions on how to use the `latest-legacy` image, see the README in the repo linked above
+* `legacy-latest` - my fork of [osixia/docker-openldap](https://github.com/mbentley/osixia-docker-openldap/) (OpenLDAP 2.4 on Debian 10)
+  * **EOL:** this image (and its `legacy-base` base image) is no longer built or updated. It is still available on Docker Hub but will not receive security fixes. The fork has been archived; use `latest` instead.
 
 ## Usage
 
@@ -91,3 +91,8 @@ Just note that there are a few variables in the version from this repository, wh
 ## Loading data
 
 To Do... add info on loading initial data
+
+```bash
+ldapmodify -Y EXTERNAL -H ldapi:/// -f <ldif-file>
+ldapmodify -H ldap://openldap.casa.mbentley.net/cn=config -x -D cn=admin,cn=config -W -f <ldif-file>
+```
